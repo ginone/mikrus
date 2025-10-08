@@ -8,7 +8,6 @@ Fun projects for mikr.us VPS
   * [Install pipx](#install-pipx)
   * [Install poetry](#install-poetry)
 * [Projects config](#projects-config)
-  * [Upload projects to mikr.us (scp)](#upload-projects-to-mikrus-scp)
   * [Upload projects to mikr.us (rsync)](#upload-projects-to-mikrus-rsync)
   * [Append job to crontab](#append-job-to-crontab)
 
@@ -46,11 +45,6 @@ pipx install poetry \
 ```
 
 ## Projects config
-
-### Upload projects to mikr.us (scp)
-```bash
-scp -P 10617 -r ./maciek frog@frog03.mikr.us:/home/frog
-```
 
 ### Upload projects to mikr.us (rsync)
 ```bash

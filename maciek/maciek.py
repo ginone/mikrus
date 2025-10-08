@@ -1,4 +1,3 @@
-import json
 import os
 from datetime import datetime, timedelta, timezone
 
@@ -13,32 +12,24 @@ INTERVAL = timedelta(hours=1)
 TWILIO_ACCOUNT_SID = os.environ["TWILIO_ACCOUNT_SID"]
 TWILIO_USERNAME = os.environ["TWILIO_USERNAME"]
 TWILIO_PASSWORD = os.environ["TWILIO_PASSWORD"]
-TWILIO_CONTENT_SID = os.environ["TWILIO_CONTENT_SID"]
-
-WHATSAPP_FROM = os.environ["WHATSAPP_FROM"]
-WHATSAPP_TO = os.environ["WHATSAPP_TO"]
+TWILIO_FROM = os.environ["TWILIO_FROM"]
+TWILIO_TO = os.environ["TWILIO_TO"]
 
 
-def whatsapp(content_type: str, content_title: str, content_link: str) -> None:
+def twilio(message: str) -> None:
     client = Client(
         username=TWILIO_USERNAME,
         password=TWILIO_PASSWORD,
         account_sid=TWILIO_ACCOUNT_SID,
     )
-    content_variables = {
-        "1": content_type,
-        "2": content_title,
-        "3": content_link.removeprefix("https://www.youtube.com/"),
-    }
-    message = client.messages.create(
-        from_=f"whatsapp:{WHATSAPP_FROM}",
-        to=f"whatsapp:{WHATSAPP_TO}",
-        content_sid=TWILIO_CONTENT_SID,
-        content_variables=json.dumps(content_variables),
+    response = client.messages.create(
+        from_=TWILIO_FROM,
+        to=TWILIO_TO,
+        body=message,
     )
-    print(f"[{NOW}] Sent to WhatsApp: {message.sid}. Error: {message.error_message}")
-    if message.error_code:
-        print(f"[{NOW}] Error ({message.error_code}): {message.error_message}")
+    print(f"[{NOW}] Sent using Twilio: {response.sid}. Error: {response.error_message}")
+    if response.error_code:
+        print(f"[{NOW}] Error ({response.error_code}): {response.error_message}")
 
 
 def ntfy(message: str, topic: str) -> None:
@@ -78,7 +69,8 @@ if __name__ == "__main__":
         exit(1)
     if videos:
         for v in videos:
-            ntfy(f"Nowy {v['type']}: {v['title']}", topic="MaciekiKlocki")
-            whatsapp(v["type"], v["title"], v["link"])
+            msg = f"Nowy {v['type']}: {v['title']}"
+            ntfy(msg, topic="MaciekiKlocki")
+            twilio(msg)
     else:
         print(f"[{NOW}] Brak nowych filmów od {since}.")
