@@ -9,14 +9,15 @@ CHANNEL_ID = "UCmEO_9hLHnZE1lvMNtPgDow"  # channelId feed kanału MaciekiKlocki
 NOW = datetime.now(timezone.utc)
 INTERVAL = timedelta(hours=1)
 
-TWILIO_ACCOUNT_SID = os.environ["TWILIO_ACCOUNT_SID"]
-TWILIO_USERNAME = os.environ["TWILIO_USERNAME"]
-TWILIO_PASSWORD = os.environ["TWILIO_PASSWORD"]
-TWILIO_FROM = os.environ["TWILIO_FROM"]
-TWILIO_TO = os.environ["TWILIO_TO"]
-
 
 def twilio(message: str) -> None:
+
+    TWILIO_ACCOUNT_SID = os.environ["TWILIO_ACCOUNT_SID"]
+    TWILIO_USERNAME = os.environ["TWILIO_USERNAME"]
+    TWILIO_PASSWORD = os.environ["TWILIO_PASSWORD"]
+    TWILIO_FROM = os.environ["TWILIO_FROM"]
+    TWILIO_TO = os.environ["TWILIO_TO"]
+
     client = Client(
         username=TWILIO_USERNAME,
         password=TWILIO_PASSWORD,
@@ -71,6 +72,5 @@ if __name__ == "__main__":
         for v in videos:
             msg = f"Nowy {v['type']}: {v['title']}"
             ntfy(msg, topic="MaciekiKlocki")
-            twilio(msg)
     else:
         print(f"[{NOW}] Brak nowych filmów od {since}.")
