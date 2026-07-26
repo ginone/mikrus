@@ -3,7 +3,7 @@
 import streamlit as st
 
 import db
-from menu import load_menu
+from menu import MenuItem, load_menu
 
 st.title("McMarcin's")
 st.caption("Place your order — no payment required, just for fun!")
@@ -13,27 +13,37 @@ if "last_order_id" not in st.session_state:
     st.session_state.last_order_name = None
     st.session_state.last_order_item = None
 
-menu = load_menu()
+sections = load_menu()
 
-st.subheader("Menu")
-for item in menu:
-    remaining = item.remaining()
-    with st.container(border=True):
-        cols = st.columns([1, 3] if item.image else [1])
-        content = cols[-1]
-        if item.image:
-            cols[0].image(str(item.image), width="stretch")
-        content.markdown(f"**{item.name}**")
-        if item.description:
-            content.write(item.description)
-        if remaining is None:
-            content.caption("In stock")
-        elif remaining > 0:
-            content.caption(f"{remaining} left")
-        else:
-            content.badge("Sold out", icon=":material/block:", color="red")
+for section in sections:
+    if not section.items:
+        continue
+    st.subheader(section.title)
+    for item in section.items:
+        remaining = item.remaining()
+        with st.container(border=True):
+            cols = st.columns([1, 3] if item.image else [1])
+            content = cols[-1]
+            if item.image:
+                cols[0].image(str(item.image), width="stretch")
+            content.markdown(f"**{item.name}**")
+            if item.description:
+                content.write(item.description)
+            if remaining is None:
+                content.caption("In stock")
+            elif remaining > 0:
+                content.caption(f"{remaining} left")
+            else:
+                content.badge("Sold out", icon=":material/block:", color="red")
 
-available = [item for item in menu if item.is_available()]
+available: list[tuple[str, MenuItem]] = [
+    (section.title, item)
+    for section in sections
+    for item in section.items
+    if item.is_available()
+]
+section_titles_with_stock = {title for title, _ in available}
+use_section_prefix = len(section_titles_with_stock) > 1
 
 st.subheader("Your order")
 
@@ -52,9 +62,14 @@ else:
     if not available:
         st.warning("Sorry, everything is sold out right now.")
     else:
+        item_labels = {
+            (
+                f"{section_title} — {item.name}" if use_section_prefix else item.name
+            ): item
+            for section_title, item in available
+        }
         with st.form("place_order"):
             customer_name = st.text_input("Your name")
-            item_labels = {item.name: item for item in available}
             chosen_label = st.radio(
                 "Pick one item",
                 options=list(item_labels.keys()),
