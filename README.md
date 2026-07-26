@@ -3,6 +3,7 @@ Fun projects for mikr.us VPS
 
 * [mikrus config](#mikrus-config)
   * [Install docker](#install-docker)
+  * [Install make](#install-make)
   * [Install rsync](#install-rsync)
   * [Install pip](#install-pip)
   * [Install pipx](#install-pipx)
@@ -20,6 +21,11 @@ apk update \
 && apk add docker \
 && rc-update add docker docker-compose \
 && service docker start
+```
+
+### Install make
+```bash
+sudo apk add make
 ```
 
 ### Install rsync

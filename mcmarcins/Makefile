@@ -23,6 +23,7 @@ help:
 upload:
 	rsync -avz \
 		--exclude='.venv' \
+		--exclude='.ruff_cache' \
 		--exclude='data/' \
 		--exclude='__pycache__' \
 		--exclude='.DS_Store' \
