@@ -86,7 +86,10 @@ def create_order(
                 created_at,
             ),
         )
-        return int(cur.lastrowid)
+        order_id = cur.lastrowid
+        if order_id is None:
+            raise RuntimeError("Failed to create order: missing lastrowid")
+        return order_id
 
 
 def list_orders(*, include_completed: bool = False) -> list[sqlite3.Row]:

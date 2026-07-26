@@ -1,6 +1,7 @@
 """Password-gated kitchen board for McMarcin's staff."""
 
 from datetime import timedelta
+from typing import Literal
 
 import streamlit as st
 
@@ -9,6 +10,16 @@ from db import NEXT_STATUS, STATUS_LABELS
 from menu import get_item
 
 KITCHEN_PASSWORD = "TRUSTMEIAMACOOK"
+
+BadgeColor = Literal[
+    "red", "orange", "yellow", "blue", "green", "violet", "gray", "grey", "primary"
+]
+STATUS_BADGE_COLORS: dict[str, BadgeColor] = {
+    "pending": "orange",
+    "in_progress": "blue",
+    "ready": "green",
+    "completed": "gray",
+}
 
 st.title("Kitchen")
 
@@ -21,7 +32,7 @@ if not st.session_state.kitchen_unlocked:
         password = st.text_input("Password", type="password")
         submitted = st.form_submit_button("Unlock", icon=":material/lock_open:")
     if submitted:
-        if password == KITCHEN_PASSWORD:
+        if password.lower() == KITCHEN_PASSWORD.lower():
             st.session_state.kitchen_unlocked = True
             st.rerun()
         else:
@@ -54,14 +65,10 @@ def kitchen_board() -> None:
 
             top = content.container(horizontal=True, gap="medium")
             top.markdown(f"### #{order['id']}")
+            status_label = STATUS_LABELS.get(status) or str(status)
             top.badge(
-                STATUS_LABELS.get(status, status),
-                color={
-                    "pending": "orange",
-                    "in_progress": "blue",
-                    "ready": "green",
-                    "completed": "gray",
-                }.get(status, "gray"),
+                status_label,
+                color=STATUS_BADGE_COLORS.get(status, "gray"),
             )
             content.write(f"**{order['customer_name']}** — {order['item_name']}")
             notes = (order["notes"] or "").strip()
