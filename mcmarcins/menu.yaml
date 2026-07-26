@@ -1,3 +1,9 @@
+resources:
+  buns: 20
+  chicken: 5
+  meat: 16
+  halloumi: 4
+
 sections:
   - title: Menu
     items:
@@ -5,27 +11,37 @@ sections:
         name: Hamburger
         description: Klasyczny burger z mięsem wołowym, sałatą, pomidorami, cebulą, ogórkiem kiszonym i specjalnym sosem
         image: images/hamburger.png
-        max_available: null
+        resources:
+          - buns
+          - meat
       - id: cheeseburger
         name: Cheeseburger
         description: Klasyczny burger z mięsem wołowym, cheddarem, sałatą, pomidorami, cebulą, ogórkiem kiszonym i specjalnym sosem
         image: images/cheeseburger.png
-        max_available: null
+        resources:
+          - buns
+          - meat
       - id: bbq
         name: BBQ burger
         description: Burger z mięsem wołowym, bekonem, sałatą, pomidorami, cebulą, ogórkiem kiszonym i sosem BBQ
         image: images/bbq.png
-        max_available: null
+        resources:
+          - buns
+          - meat
       - id: mexican
         name: Mexican burger
         description: Burger z mięsem wołowym, nachosami, sałatą, pomidorami, cebulą i salsą
         image: images/mexican.png
-        max_available: null
+        resources:
+          - buns
+          - meat
       - id: halloumi
         name: 🌱 Burger z halloumi
         description: Wege burger z halloumi, sałatą, pomidorami, cebulą i specjalnym sosem
         image: images/halloumi.png
-        max_available: 4
+        resources:
+          - buns
+          - halloumi
 
   - title: Kids Menu
     items:
@@ -33,9 +49,12 @@ sections:
         name: Happy Meal - Chicken Nuggets
         description: Happy Meal z nuggetsami z kurczaka, frytkami, ketchupem (opcjonalnie dodatki warzywne do wyboru) i wybranym napojem
         image: images/happymeal.png
-        max_available: 5
+        resources:
+          - chicken
       - id: chickenburger
         name: Happy Meal - Chicken Burger
         description: Burger z chrupiącym kurczakiem, ketchupem (opcjonalnie dodatki warzywne do wyboru) i wybranym napojem
         image: images/chickenburger.png
-        max_available: 4
+        resources:
+          - buns
+          - chicken

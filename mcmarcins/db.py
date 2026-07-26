@@ -52,14 +52,13 @@ def init_db() -> None:
             conn.execute("ALTER TABLE orders ADD COLUMN notes TEXT NOT NULL DEFAULT ''")
 
 
-def count_orders_for_item(item_id: str) -> int:
-    """Return how many orders exist for a menu item (including completed)."""
+def count_orders_by_item() -> dict[str, int]:
+    """Return order counts per item_id (including completed)."""
     with _connect() as conn:
-        row = conn.execute(
-            "SELECT COUNT(*) AS n FROM orders WHERE item_id = ?",
-            (item_id,),
-        ).fetchone()
-        return int(row["n"])
+        rows = conn.execute(
+            "SELECT item_id, COUNT(*) AS n FROM orders GROUP BY item_id"
+        ).fetchall()
+        return {str(row["item_id"]): int(row["n"]) for row in rows}
 
 
 def create_order(
