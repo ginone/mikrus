@@ -3,17 +3,17 @@ sections:
     items:
       - id: hamburger
         name: Hamburger
-        description: Klasyczny burger z mięsem wołowym, sałatą, pomidorami, cebulą i specjalnym sosem
+        description: Klasyczny burger z mięsem wołowym, sałatą, pomidorami, cebulą, ogórkiem kiszonym i specjalnym sosem
         image: images/hamburger.png
         max_available: null
       - id: cheeseburger
         name: Cheeseburger
-        description: Klasyczny burger z mięsem wołowym, cheddarem, sałatą, pomidorami, cebulą i specjalnym sosem
+        description: Klasyczny burger z mięsem wołowym, cheddarem, sałatą, pomidorami, cebulą, ogórkiem kiszonym i specjalnym sosem
         image: images/cheeseburger.png
         max_available: null
       - id: bbq
         name: BBQ burger
-        description: Burger z mięsem wołowym, bekonem, sałatą, pomidorami, cebulą i sosem BBQ
+        description: Burger z mięsem wołowym, bekonem, sałatą, pomidorami, cebulą, ogórkiem kiszonym i sosem BBQ
         image: images/bbq.png
         max_available: null
       - id: mexican
@@ -30,7 +30,12 @@ sections:
   - title: Kids Menu
     items:
       - id: happymeal
-        name: Happy Meal
-        description: Happy Meal z nuggetsami z kurczaka, frytkami, ketchupem i wybranym napojem
+        name: Happy Meal - Chicken Nuggets
+        description: Happy Meal z nuggetsami z kurczaka, frytkami, ketchupem (opcjonalnie dodatki warzywne do wyboru) i wybranym napojem
         image: images/happymeal.png
         max_available: 5
+      - id: chickenburger
+        name: Happy Meal - Chicken Burger
+        description: Burger z chrupiącym kurczakiem, ketchupem (opcjonalnie dodatki warzywne do wyboru) i wybranym napojem
+        image: images/chickenburger.png
+        max_available: 4
