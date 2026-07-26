@@ -1,0 +1,18 @@
+[project]
+name = "mcmarcins"
+version = "0.1.0"
+description = ""
+authors = [{ name = "Marcin Sitnik", email = "msitnik@outlook.com" }]
+requires-python = ">=3.14"
+dependencies = ["streamlit (>=1.60.0,<2.0.0)", "pyyaml (>=6.0.3,<7.0.0)"]
+
+[tool.poetry]
+package-mode = false
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+known-first-party = ["db", "menu"]

@@ -1,0 +1,21 @@
+items:
+  - id: hamburger
+    name: Hamburger
+    description: Klasyczny burger z mięsem, sałatą, pomidorami, cebulą i specjalnym sosem
+    image: images/hamburger.png
+    max_available: null
+  - id: cheeseburger
+    name: Cheeseburger
+    description: Klasyczny burger z mięsem, cheddarem, sałatą, pomidorami, cebulą i specjalnym sosem
+    image: images/cheeseburger.png
+    max_available: null
+  - id: bbq
+    name: BBQ burger
+    description: Burger z mięsem, bekonem, sałatą, pomidorami, cebulą i sosem BBQ
+    image: images/bbq.png
+    max_available: null
+  - id: halloumi
+    name: 🌱 Burger z halloumi
+    description: Wege burger z halloumi, sałatą, pomidorami, cebulą i specjalnym sosem
+    image: images/halloumi.png
+    max_available: 4
