@@ -1,4 +1,4 @@
-PORT ?= 8501
+PORT ?= 20617
 PID_FILE := streamlit.pid
 PORT_FILE := streamlit.port
 LOG_FILE := logs/streamlit.log
@@ -13,10 +13,10 @@ help:
 	@echo "McMarcin's make targets:"
 	@echo "  make upload              - rsync project to mikr.us (run locally)"
 	@echo "  make install             - poetry install (on VM or locally)"
-	@echo "  make run PORT=8501       - run Streamlit in the foreground (local)"
-	@echo "  make start PORT=8501     - start Streamlit daemon in background"
+	@echo "  make run PORT=20617       - run Streamlit in the foreground (local)"
+	@echo "  make start PORT=20617     - start Streamlit daemon in background"
 	@echo "  make stop                - stop background Streamlit"
-	@echo "  make restart PORT=8501   - stop + start"
+	@echo "  make restart PORT=20617   - stop + start"
 	@echo "  make prune               - delete SQLite DB (orders reset)"
 	@echo "  make logs                - tail daemon log"
 
