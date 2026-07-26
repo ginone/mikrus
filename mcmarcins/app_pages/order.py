@@ -14,7 +14,7 @@ if "last_order_id" not in st.session_state:
     st.session_state.last_order_item = None
 
 
-@st.dialog("Your order", width="small")
+@st.dialog("Twoje zamówienie", width="small")
 def order_dialog(item: MenuItem) -> None:
     """Modal to confirm an order for a selected menu item."""
     if item.image:
@@ -24,13 +24,13 @@ def order_dialog(item: MenuItem) -> None:
         st.caption(item.description)
 
     with st.form(f"order_form_{item.id}"):
-        customer_name = st.text_input("Your name")
+        customer_name = st.text_input("Twoje imię")
         notes = st.text_area(
             "Dodatkowe uwagi",
             placeholder="np. bez cebuli, ekstra sos…",
         )
         submitted = st.form_submit_button(
-            "Place order",
+            "Złóż zamówienie",
             icon=":material/send:",
             type="primary",
             width="stretch",
@@ -39,9 +39,9 @@ def order_dialog(item: MenuItem) -> None:
     if submitted:
         name = (customer_name or "").strip()
         if not name:
-            st.error("Please enter your name.")
+            st.error("Podaj swoje imię.")
         elif not item.is_available():
-            st.error(f"{item.name} just sold out. Please pick something else.")
+            st.error(f"Niestety, {item.name} jest już niedostępne. Wybierz coś innego.")
         else:
             order_id = db.create_order(
                 name,
@@ -57,11 +57,11 @@ def order_dialog(item: MenuItem) -> None:
 
 if st.session_state.last_order_id is not None:
     st.success(
-        f"Order placed! Your order number is **#{st.session_state.last_order_id}**. "
+        f"Zamówienie złożone! Twój numer to **#{st.session_state.last_order_id}**. "
         f"({st.session_state.last_order_name} — {st.session_state.last_order_item})"
     )
     st.markdown(f"# #{st.session_state.last_order_id}")
-    if st.button("Place another order", icon=":material/add:"):
+    if st.button("Złóż kolejne zamówienie", icon=":material/add:"):
         st.session_state.last_order_id = None
         st.session_state.last_order_name = None
         st.session_state.last_order_item = None
@@ -88,11 +88,11 @@ for section in sections:
             if item.description:
                 content.write(item.description)
             if remaining is None:
-                content.caption("In stock")
+                content.caption("Dostępne")
             elif remaining > 0:
-                content.caption(f"{remaining} left")
+                content.caption(f"Pozostało: {remaining}")
             else:
-                content.badge("Sold out", icon=":material/block:", color="red")
+                content.badge("Wyprzedane", icon=":material/block:", color="red")
 
             if available:
                 if content.button(
@@ -105,11 +105,11 @@ for section in sections:
                     order_dialog(item)
             else:
                 content.button(
-                    "Sold out",
+                    "Wyprzedane",
                     key=f"soldout_{item.id}",
                     disabled=True,
                     width="stretch",
                 )
 
 if not any_available:
-    st.warning("Sorry, everything is sold out right now.")
+    st.warning("Przepraszamy, wszystko właśnie się wyprzedało.")

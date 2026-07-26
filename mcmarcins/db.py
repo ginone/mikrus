@@ -10,10 +10,10 @@ DB_PATH = Path(__file__).resolve().parent / "data" / "orders.db"
 
 STATUSES = ("pending", "in_progress", "ready", "completed")
 STATUS_LABELS = {
-    "pending": "Pending",
-    "in_progress": "In progress",
-    "ready": "Ready to pick up",
-    "completed": "Completed",
+    "pending": "Oczekujące",
+    "in_progress": "W trakcie",
+    "ready": "Gotowe do odbioru",
+    "completed": "Zakończone",
 }
 NEXT_STATUS = {
     "pending": "in_progress",

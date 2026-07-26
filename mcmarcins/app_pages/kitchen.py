@@ -21,27 +21,27 @@ STATUS_BADGE_COLORS: dict[str, BadgeColor] = {
     "completed": "gray",
 }
 
-st.title("Kitchen")
+st.title("Kuchnia")
 
 if "kitchen_unlocked" not in st.session_state:
     st.session_state.kitchen_unlocked = False
 
 if not st.session_state.kitchen_unlocked:
-    st.info("Staff only — enter the kitchen password.")
+    st.info("Tylko dla personelu — podaj hasło do kuchni.")
     with st.form("kitchen_login"):
-        password = st.text_input("Password", type="password")
-        submitted = st.form_submit_button("Unlock", icon=":material/lock_open:")
+        password = st.text_input("Hasło", type="password")
+        submitted = st.form_submit_button("Odblokuj", icon=":material/lock_open:")
     if submitted:
         if password.lower() == KITCHEN_PASSWORD.lower():
             st.session_state.kitchen_unlocked = True
             st.rerun()
         else:
-            st.error("Nope. Wrong password.")
+            st.error("Nie. Złe hasło.")
     st.stop()
 
-st.caption("Update order status or cancel an order. Refreshes every few seconds.")
+st.caption("Aktualizuj status zamówienia lub anuluj je. Odświeża się co kilka sekund.")
 
-if st.button("Lock kitchen", icon=":material/lock:"):
+if st.button("Zablokuj kuchnię", icon=":material/lock:"):
     st.session_state.kitchen_unlocked = False
     st.rerun()
 
@@ -51,7 +51,7 @@ def kitchen_board() -> None:
     orders = db.list_orders(include_completed=False)
 
     if not orders:
-        st.write("No open orders. Nice work!")
+        st.write("Brak otwartych zamówień. Dobra robota!")
         return
 
     for order in orders:
@@ -78,7 +78,7 @@ def kitchen_board() -> None:
             actions = content.container(horizontal=True, gap="small")
             next_status = NEXT_STATUS.get(status)
             if next_status:
-                label = f"Mark as {STATUS_LABELS[next_status].lower()}"
+                label = f"Oznacz jako {STATUS_LABELS[next_status].lower()}"
                 if actions.button(
                     label,
                     key=f"advance_{order['id']}",
@@ -89,7 +89,7 @@ def kitchen_board() -> None:
                     st.rerun(scope="fragment")
 
             if actions.button(
-                "Cancel",
+                "Anuluj",
                 key=f"cancel_{order['id']}",
                 icon=":material/delete:",
             ):

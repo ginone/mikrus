@@ -6,8 +6,17 @@ import streamlit as st
 
 import db
 
-st.title("McMarcin's — now serving")
-st.caption("Watch for your order number. Updates every few seconds.")
+st.title("McMarcin's — teraz serwujemy")
+st.caption("Śledź numer swojego zamówienia. Aktualizacja co kilka sekund.")
+
+
+def _orders_caption(count: int) -> str:
+    """Return a Polish caption for an order count."""
+    if count == 1:
+        return "1 zamówienie"
+    if 2 <= count % 10 <= 4 and not 12 <= count % 100 <= 14:
+        return f"{count} zamówienia"
+    return f"{count} zamówień"
 
 
 def _render_order(order, *, emphasize: bool = False, compact: bool = False) -> None:
@@ -17,16 +26,16 @@ def _render_order(order, *, emphasize: bool = False, compact: bool = False) -> N
     with st.container(border=True):
         if emphasize:
             row = st.container(horizontal=True, gap="small")
-            row.markdown(f"## :green[#{order_id} — **{name}** — {item}]")
+            row.markdown(f"## :green[#{order_id} · **{name}** · {item}]")
             row.badge(
-                "Ready to pick up",
+                "Gotowe do odbioru",
                 icon=":material/check_circle:",
                 color="green",
             )
         elif compact:
             st.markdown(f"**#{order_id}** · **{name}** · {item}")
         else:
-            st.markdown(f"### #{order_id} — **{name}** — {item}")
+            st.markdown(f"### #{order_id} · **{name}** · {item}")
 
 
 def _render_column(
@@ -40,7 +49,7 @@ def _render_column(
 ) -> None:
     with column:
         st.subheader(f"{icon} {title}")
-        st.caption(f"{len(orders)} order{'s' if len(orders) != 1 else ''}")
+        st.caption(_orders_caption(len(orders)))
         if not orders:
             st.write("—")
             return
@@ -59,7 +68,7 @@ def kitchen_display() -> None:
     orders = db.list_active_orders()
 
     if not orders:
-        st.write("No orders yet. Hungry? Head to the Order page!")
+        st.write("Brak zamówień. Głodny? Idź na stronę Zamówienie!")
         return
 
     pending = [o for o in orders if o["status"] == "pending"]
@@ -70,20 +79,20 @@ def kitchen_display() -> None:
 
     _render_column(
         pending_col,
-        title="Pending",
+        title="Oczekujące",
         icon=":material/schedule:",
         orders=pending,
         compact=True,
     )
     _render_column(
         progress_col,
-        title="In progress",
+        title="W trakcie",
         icon=":material/skillet:",
         orders=in_progress,
     )
     _render_column(
         ready_col,
-        title="Ready",
+        title="Gotowe",
         icon=":material/notifications_active:",
         orders=ready,
         emphasize=True,

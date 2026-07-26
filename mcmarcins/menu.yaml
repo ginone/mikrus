@@ -43,7 +43,7 @@ sections:
           - buns
           - halloumi
 
-  - title: Kids Menu
+  - title: Menu dla dzieci
     items:
       - id: happymeal
         name: Happy Meal - Chicken Nuggets

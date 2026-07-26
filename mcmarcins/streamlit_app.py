@@ -14,13 +14,17 @@ db.init_db()
 
 page = st.navigation(
     [
-        st.Page("app_pages/order.py", title="Order", icon=":material/restaurant_menu:"),
+        st.Page(
+            "app_pages/order.py",
+            title="Zamów",
+            icon=":material/restaurant_menu:",
+        ),
         st.Page(
             "app_pages/dashboard.py",
-            title="Kitchen display",
+            title="Tablica zamówień",
             icon=":material/tv:",
         ),
-        st.Page("app_pages/kitchen.py", title="Kitchen", icon=":material/skillet:"),
+        st.Page("app_pages/kitchen.py", title="Kuchnia", icon=":material/skillet:"),
     ],
     position="top",
 )
