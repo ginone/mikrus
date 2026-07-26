@@ -39,11 +39,17 @@ def init_db() -> None:
                 customer_name TEXT NOT NULL,
                 item_id TEXT NOT NULL,
                 item_name TEXT NOT NULL,
+                notes TEXT NOT NULL DEFAULT '',
                 status TEXT NOT NULL DEFAULT 'pending',
                 created_at TEXT NOT NULL
             )
             """
         )
+        columns = {
+            row["name"] for row in conn.execute("PRAGMA table_info(orders)").fetchall()
+        }
+        if "notes" not in columns:
+            conn.execute("ALTER TABLE orders ADD COLUMN notes TEXT NOT NULL DEFAULT ''")
 
 
 def count_orders_for_item(item_id: str) -> int:
@@ -56,22 +62,35 @@ def count_orders_for_item(item_id: str) -> int:
         return int(row["n"])
 
 
-def create_order(customer_name: str, item_id: str, item_name: str) -> int:
+def create_order(
+    customer_name: str,
+    item_id: str,
+    item_name: str,
+    notes: str = "",
+) -> int:
     """Insert an order and return its serial ID."""
     created_at = datetime.now(UTC).isoformat()
     with _connect() as conn:
         cur = conn.execute(
             """
-            INSERT INTO orders (customer_name, item_id, item_name, status, created_at)
-            VALUES (?, ?, ?, 'pending', ?)
+            INSERT INTO orders (
+                customer_name, item_id, item_name, notes, status, created_at
+            )
+            VALUES (?, ?, ?, ?, 'pending', ?)
             """,
-            (customer_name.strip(), item_id, item_name, created_at),
+            (
+                customer_name.strip(),
+                item_id,
+                item_name,
+                notes.strip(),
+                created_at,
+            ),
         )
         return int(cur.lastrowid)
 
 
 def list_orders(*, include_completed: bool = False) -> list[sqlite3.Row]:
-    """Return orders newest-first, optionally including completed ones."""
+    """Return orders, optionally including completed ones."""
     with _connect() as conn:
         if include_completed:
             return conn.execute("SELECT * FROM orders ORDER BY id ASC").fetchall()

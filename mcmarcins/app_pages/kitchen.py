@@ -1,9 +1,12 @@
 """Password-gated kitchen board for McMarcin's staff."""
 
+from datetime import timedelta
+
 import streamlit as st
 
 import db
 from db import NEXT_STATUS, STATUS_LABELS
+from menu import get_item
 
 KITCHEN_PASSWORD = "TRUSTMEIAMACOOK"
 
@@ -25,21 +28,31 @@ if not st.session_state.kitchen_unlocked:
             st.error("Nope. Wrong password.")
     st.stop()
 
-st.caption("Update order status or cancel an order.")
+st.caption("Update order status or cancel an order. Refreshes every few seconds.")
 
 if st.button("Lock kitchen", icon=":material/lock:"):
     st.session_state.kitchen_unlocked = False
     st.rerun()
 
-orders = db.list_orders(include_completed=False)
 
-if not orders:
-    st.write("No open orders. Nice work!")
-else:
+@st.fragment(run_every=timedelta(seconds=5))
+def kitchen_board() -> None:
+    orders = db.list_orders(include_completed=False)
+
+    if not orders:
+        st.write("No open orders. Nice work!")
+        return
+
     for order in orders:
         status = order["status"]
+        menu_item = get_item(order["item_id"])
         with st.container(border=True):
-            top = st.container(horizontal=True, gap="medium")
+            cols = st.columns([1, 4] if menu_item and menu_item.image else [1])
+            content = cols[-1]
+            if menu_item and menu_item.image:
+                cols[0].image(str(menu_item.image), width="stretch")
+
+            top = content.container(horizontal=True, gap="medium")
             top.markdown(f"### #{order['id']}")
             top.badge(
                 STATUS_LABELS.get(status, status),
@@ -50,9 +63,12 @@ else:
                     "completed": "gray",
                 }.get(status, "gray"),
             )
-            st.write(f"**{order['customer_name']}** — {order['item_name']}")
+            content.write(f"**{order['customer_name']}** — {order['item_name']}")
+            notes = (order["notes"] or "").strip()
+            if notes:
+                content.info(f"Uwagi: {notes}")
 
-            actions = st.container(horizontal=True, gap="small")
+            actions = content.container(horizontal=True, gap="small")
             next_status = NEXT_STATUS.get(status)
             if next_status:
                 label = f"Mark as {STATUS_LABELS[next_status].lower()}"
@@ -63,7 +79,7 @@ else:
                     type="primary",
                 ):
                     db.update_order_status(order["id"], next_status)
-                    st.rerun()
+                    st.rerun(scope="fragment")
 
             if actions.button(
                 "Cancel",
@@ -71,4 +87,7 @@ else:
                 icon=":material/delete:",
             ):
                 db.delete_order(order["id"])
-                st.rerun()
+                st.rerun(scope="fragment")
+
+
+kitchen_board()
