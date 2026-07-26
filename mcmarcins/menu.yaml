@@ -16,6 +16,11 @@ sections:
         description: Burger z mięsem wołowym, bekonem, sałatą, pomidorami, cebulą i sosem BBQ
         image: images/bbq.png
         max_available: null
+      - id: mexican
+        name: Mexican burger
+        description: Burger z mięsem wołowym, nachosami, sałatą, pomidorami, cebulą i salsą
+        image: images/mexican.png
+        max_available: null
       - id: halloumi
         name: 🌱 Burger z halloumi
         description: Wege burger z halloumi, sałatą, pomidorami, cebulą i specjalnym sosem
