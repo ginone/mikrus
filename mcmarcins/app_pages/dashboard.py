@@ -2,6 +2,7 @@
 
 import io
 from datetime import timedelta
+from urllib.parse import urlparse
 
 import qrcode
 import streamlit as st
@@ -21,6 +22,12 @@ def _qr_png(url: str) -> bytes:
     return buf.getvalue()
 
 
+def _order_page_url() -> str:
+    """Build the order page URL from the current request's scheme and host."""
+    parsed = urlparse(st.context.url)
+    return f"{parsed.scheme}://{parsed.netloc}/"
+
+
 title_col, order_col, qr_col = st.columns([5, 1, 1], vertical_alignment="center")
 with title_col:
     st.title("McMarcin's — teraz serwujemy")
@@ -28,7 +35,7 @@ with title_col:
 with order_col:
     st.title("Zamów:")
 with qr_col:
-    st.image(_qr_png(st.context.url), width=144)
+    st.image(_qr_png(_order_page_url()), width=144)
 
 
 def _orders_caption(count: int) -> str:
