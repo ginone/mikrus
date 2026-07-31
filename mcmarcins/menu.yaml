@@ -1,8 +1,9 @@
 resources:
   buns: 20
-  chicken: 5
   meat: 16
+  cheese: 16
   halloumi: 4
+  chicken: 5
 
 sections:
   - title: Menu
@@ -16,11 +17,12 @@ sections:
           - meat
       - id: cheeseburger
         name: Cheeseburger
-        description: Klasyczny burger z mięsem wołowym, cheddarem, sałatą, pomidorami, cebulą, ogórkiem kiszonym i specjalnym sosem
+        description: Klasyczny burger z mięsem wołowym, serem żółtym, sałatą, pomidorami, cebulą, ogórkiem kiszonym i specjalnym sosem
         image: images/cheeseburger.png
         resources:
           - buns
           - meat
+          - cheese
       - id: bbq
         name: BBQ burger
         description: Burger z mięsem wołowym, bekonem, sałatą, pomidorami, cebulą, ogórkiem kiszonym i sosem BBQ
