@@ -10,6 +10,17 @@ st.set_page_config(
     layout="wide",
 )
 
+st.markdown(
+    """
+    <style>
+    section.stMain .block-container {
+        padding-top: 3.5rem;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 db.init_db()
 
 page = st.navigation(

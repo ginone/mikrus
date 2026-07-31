@@ -1,13 +1,34 @@
 """Read-only kitchen display for McMarcin's customers."""
 
+import io
 from datetime import timedelta
 
+import qrcode
 import streamlit as st
 
 import db
 
-st.title("McMarcin's — teraz serwujemy")
-st.caption("Śledź numer swojego zamówienia. Aktualizacja co kilka sekund.")
+
+@st.cache_data
+def _qr_png(url: str) -> bytes:
+    """Generate a QR code PNG for the given URL."""
+    qr = qrcode.QRCode(border=1, box_size=4)
+    qr.add_data(url)
+    qr.make(fit=True)
+    img = qr.make_image(fill_color="black", back_color="white")
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+title_col, order_col, qr_col = st.columns([5, 1, 1], vertical_alignment="center")
+with title_col:
+    st.title("McMarcin's — teraz serwujemy")
+    st.caption("Śledź numer swojego zamówienia. Aktualizacja co kilka sekund.")
+with order_col:
+    st.title("Zamów:")
+with qr_col:
+    st.image(_qr_png(st.context.url), width=144)
 
 
 def _orders_caption(count: int) -> str:
